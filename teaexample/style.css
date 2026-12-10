@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa; --fg: #1d1f23; --muted: #6b7280; --card: #fff; --line: #d9dce1;
+  --ok: #15803d; --bad: #b91c1c; --accent: #2457c5; --code-bg: #f3f4f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14161a; --fg: #e6e8eb; --muted: #9aa1ac; --card: #1c1f25; --line: #343942;
+          --ok: #4ade80; --bad: #f87171; --accent: #7aa2ff; --code-bg: #101216; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+header, main { max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.5rem; }
+h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+#status, #progress { margin: 0; color: var(--muted); font-size: .9rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+        padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.card.solved { border-color: var(--ok); }
+.card h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.card h2 .tick { color: var(--ok); margin-left: .4rem; }
+code, textarea, pre { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; font-size: .9rem; }
+p code { background: var(--code-bg); padding: .05rem .3rem; border-radius: 4px; }
+textarea { width: 100%; display: block; padding: .6rem; border: 1px solid var(--line); border-radius: 6px;
+           background: var(--code-bg); color: var(--fg); resize: vertical; tab-size: 4; }
+textarea[readonly] { opacity: .92; }
+label { display: block; margin: .75rem 0 .25rem; font-weight: 600; font-size: .9rem; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+button { font: inherit; padding: .4rem .9rem; border-radius: 6px; border: 1px solid var(--accent);
+         background: var(--accent); color: #fff; cursor: pointer; }
+button.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.result { margin-top: .75rem; }
+.verdict { font-weight: 700; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+pre.out { margin: .5rem 0 0; padding: .6rem; background: var(--code-bg); border: 1px solid var(--line);
+          border-radius: 6px; white-space: pre-wrap; overflow-x: auto; min-height: 2.2rem; }
+pre.out .err { color: var(--bad); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.cols h3 { margin: .5rem 0 0; font-size: .85rem; color: var(--muted); font-weight: 600; }
+@media (max-width: 36rem) { .cols { grid-template-columns: 1fr; } }

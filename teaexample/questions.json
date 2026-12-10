@@ -1,0 +1,34 @@
+[
+  {
+    "id": "int-division",
+    "type": "predict",
+    "title": "Ganzzahl-Division",
+    "prompt": "Was gibt das Programm aus? Schreibe jede Ausgabezeile in eine eigene Zeile.",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 7;\n        int b = 2;\n        double c = a / b;\n        System.out.println(c);\n        System.out.println(a % b);\n        System.out.println((double) a / b);\n    }\n}\n",
+    "explanation": "`a / b` rechnet mit `int` – das Ergebnis `3` wird erst danach zu `3.0` erweitert. Der Cast `(double) a` vor der Division erzwingt Gleitkomma-Arithmetik."
+  },
+  {
+    "id": "sealed-switch",
+    "type": "predict",
+    "title": "Records und Pattern Matching",
+    "prompt": "Welche Zeilen werden ausgegeben?",
+    "code": "public class Main {\n    sealed interface Shape permits Circle, Rect {}\n    record Circle(double r) implements Shape {}\n    record Rect(double w, double h) implements Shape {}\n\n    static String describe(Shape s) {\n        return switch (s) {\n            case Circle c when c.r() > 10 -> \"großer Kreis\";\n            case Circle c -> \"Kreis\";\n            case Rect(double w, double h) -> \"Rechteck \" + (w * h);\n        };\n    }\n\n    public static void main(String[] args) {\n        System.out.println(describe(new Circle(3)));\n        System.out.println(describe(new Circle(12)));\n        System.out.println(describe(new Rect(2, 4.5)));\n    }\n}\n",
+    "explanation": "Die `case`-Zweige werden von oben nach unten geprüft; `when` ist eine zusätzliche Bedingung. `2 * 4.5` ist ein `double`, daher `9.0`."
+  },
+  {
+    "id": "split-trailing",
+    "type": "predict",
+    "title": "Streams und split",
+    "prompt": "Was gibt das Programm aus?",
+    "code": "import java.util.stream.IntStream;\n\npublic class Main {\n    public static void main(String[] args) {\n        int sum = IntStream.rangeClosed(1, 5).map(x -> x * x).sum();\n        System.out.println(sum);\n\n        String[] parts = \"a,b,,c,,\".split(\",\");\n        System.out.println(parts.length);\n    }\n}\n",
+    "explanation": "1+4+9+16+25 = 55. `split` verwirft nur *abschließende* leere Teile; das leere Element in der Mitte bleibt: `a`, `b`, ``, `c` → 4."
+  },
+  {
+    "id": "reverse-string",
+    "type": "code",
+    "title": "Zeichenkette umdrehen",
+    "prompt": "Implementiere `reverse` so, dass die Zeichen in umgekehrter Reihenfolge zurückgegeben werden. Erwartet wird genau die Ausgabe der drei Aufrufe in `main`.",
+    "code": "public class Main {\n    static String reverse(String s) {\n        // TODO\n        return s;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(reverse(\"Hallo\"));\n        System.out.println(reverse(\"\"));\n        System.out.println(reverse(\"Java 25\"));\n    }\n}\n",
+    "expected": "ollaH\n\n52 avaJ"
+  }
+]
