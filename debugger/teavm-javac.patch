@@ -1,0 +1,43 @@
+diff --git a/compiler/src/main/java/org/teavm/javac/Compiler.java b/compiler/src/main/java/org/teavm/javac/Compiler.java
+index 7379383..a459294 100644
+--- a/compiler/src/main/java/org/teavm/javac/Compiler.java
++++ b/compiler/src/main/java/org/teavm/javac/Compiler.java
+@@ -320,6 +320,8 @@ public final class Compiler {
+             return;
+         }
+         var context = new Context();
++        // Volle Debug-Infos (wie javac -g): LocalVariableTable wird für den Schritt-Debugger gebraucht.
++        com.sun.tools.javac.util.Options.instance(context).put("-g", "-g");
+         context.put(DiagnosticListener.class, new DiagnosticListenerImpl(diagnosticListeners));
+         var fileManager = new FileManagerImpl(sourceFiles, classFiles, sdkFiles, outputFiles);
+         context.put(JavaFileManager.class, fileManager);
+diff --git a/javac/build.gradle b/javac/build.gradle
+index 3cbe476..6d1e583 100644
+--- a/javac/build.gradle
++++ b/javac/build.gradle
+@@ -16,6 +16,25 @@ def unpackJDK = tasks.register("unpackJDK", Sync) {
+     from downloadJDK.map { it.outputs.files.collect { zipTree(it) } }
+     into layout.buildDirectory.dir("jdk")
+     exclude "**/module-info.java"
++    // Im nicht-strikten TeaVM-Wasm wirft Ganzzahl-Division durch 0 keine ArithmeticException,
++    // sondern bricht das Modul ab. javac faltet Konstanten wie 1 / 0 und fängt genau diese
++    // Ausnahme ab, also hier explizit werfen.
++    doLast {
++        def f = fileTree(destinationDir) { include "**/com/sun/tools/javac/comp/ConstFold.java" }.singleFile
++        def src = f.getText("UTF-8")
++        if (!src.contains("nonZero(")) {
++            src = src.replace("intValue(l) / intValue(r)", "intValue(l) / nonZero(intValue(r))")
++                    .replace("intValue(l) % intValue(r)", "intValue(l) % nonZero(intValue(r))")
++                    .replace("longValue(l) / longValue(r)", "longValue(l) / nonZero(longValue(r))")
++                    .replace("longValue(l) % longValue(r)", "longValue(l) % nonZero(longValue(r))")
++            def end = src.lastIndexOf("}")
++            src = src.substring(0, end) +
++                    "    private static int nonZero(int x) { if (x == 0) throw new ArithmeticException(\"/ by zero\"); return x; }\n" +
++                    "    private static long nonZero(long x) { if (x == 0) throw new ArithmeticException(\"/ by zero\"); return x; }\n" +
++                    "}\n"
++            f.setText(src, "UTF-8")
++        }
++    }
+ }
+ 
+ def baseJDKDir = layout.buildDirectory.dir("jdk/jdk25u-${revision}").get()

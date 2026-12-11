@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Schritt für Schritt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Java Schritt für Schritt</h1>
+    <label class="examples">Beispiel:
+      <select id="examples"><option value="">– auswählen –</option></select>
+    </label>
+    <span id="status" class="status">Compiler wird geladen …</span>
+  </header>
+
+  <main>
+    <section id="left">
+      <div class="toolbar">
+        <button id="start" class="primary" disabled title="Übersetzen und Ausführung aufzeichnen (Strg+Enter)">Debuggen</button>
+        <button id="edit" hidden title="Zurück zum Bearbeiten (Esc)">Bearbeiten</button>
+        <span class="controls" id="controls" hidden>
+          <button id="first" title="Zum Anfang (Pos1)">⇤ Anfang</button>
+          <button id="back" title="Schritt zurück (←)">← Zurück</button>
+          <button id="into" title="Nächster Schritt, auch in Methoden hinein (→ oder F7)">Schritt →</button>
+          <button id="over" title="Methodenaufrufe überspringen (F8)">Über</button>
+          <button id="out" title="Bis zum Ende der aktuellen Methode (Umschalt+F8)">Heraus</button>
+          <button id="cont" title="Bis zum nächsten Haltepunkt (F9)">Weiter</button>
+          <button id="last" title="Zum Ende (Ende)">Ende ⇥</button>
+        </span>
+      </div>
+
+      <div id="editor" class="code-area">
+        <div id="gutter" class="gutter" aria-hidden="true"></div>
+        <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"
+                  aria-label="Java-Quelltext"></textarea>
+      </div>
+      <div id="codeview" class="code-area codeview" hidden></div>
+
+      <div id="timeline" class="timeline" hidden>
+        <input id="slider" type="range" min="0" max="0" value="0" aria-label="Schritt">
+        <span id="stepinfo"></span>
+      </div>
+
+      <h2>Ausgabe</h2>
+      <pre id="console" class="console"></pre>
+    </section>
+
+    <section id="right">
+      <div id="banner" class="banner" hidden></div>
+      <div id="placeholder" class="placeholder">
+        Programm eingeben und <b>Debuggen</b> drücken (Strg+Enter). Danach kannst du Schritt für Schritt
+        vor und zurück gehen und siehst nach jedem Schritt alle Variablen und Objekte.
+      </div>
+      <div id="state" hidden>
+        <h2>Aufrufstapel und lokale Variablen</h2>
+        <div id="frames"></div>
+        <div id="statics-wrap">
+          <h2>Statische Felder</h2>
+          <div id="statics"></div>
+        </div>
+        <div id="heap-wrap">
+          <h2>Objekte</h2>
+          <div id="heap" class="heap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Gelb = in diesem Schritt geändert. Die markierte Zeile wird als Nächstes ausgeführt.
+    Klick auf eine Zeilennummer setzt einen Haltepunkt.
+    Alles läuft lokal im Browser (javac + TeaVM als WebAssembly).
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
