@@ -10,10 +10,16 @@ let diagnostics = [];
 async function init() {
   const teavm = await load(new URL("compiler.wasm", base).href);
   compiler = teavm.exports.createCompiler();
+  // Ohne Statusprüfung würde z. B. eine 404-Seite als Java-Quelltext übersetzt.
+  const get = async url => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url.pathname} nicht gefunden (HTTP ${r.status})`);
+    return r;
+  };
   const [sdk, classlib, tracer] = await Promise.all([
-    fetch(new URL("compile-classlib-teavm.bin", base)).then(r => r.arrayBuffer()),
-    fetch(new URL("runtime-classlib-teavm.bin", base)).then(r => r.arrayBuffer()),
-    fetch(new URL("./runtime/__Tracer.java", import.meta.url)).then(r => r.text()),
+    get(new URL("compile-classlib-teavm.bin", base)).then(r => r.arrayBuffer()),
+    get(new URL("runtime-classlib-teavm.bin", base)).then(r => r.arrayBuffer()),
+    get(new URL("./runtime/Tracer.java", import.meta.url)).then(r => r.text()),
   ]);
   compiler.setSdk(new Int8Array(sdk));
   compiler.setTeaVMClasslib(new Int8Array(classlib));
@@ -40,6 +46,7 @@ async function compile(source) {
   compiler.clearSourceFiles();
   compiler.clearOutputFiles();
   compiler.addSourceFile(fileNameFor(source), source);
+  // Ausgeliefert als runtime/Tracer.java: GitHub Pages (Jekyll) lässt Dateien mit führendem "_" weg.
   compiler.addSourceFile("__Tracer.java", tracerSource);
   if (!compiler.compile()) return { ok: false, diagnostics: errors().length ? errors() : diagnostics };
 

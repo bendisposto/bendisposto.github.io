@@ -11,7 +11,8 @@ Werte sind gelb markiert. Es gibt kein Backend: javac (OpenJDK 25u) und TeaVM la
 cd debugger && python3 -m http.server 8124 --bind 127.0.0.1     # http://127.0.0.1:8124
 ```
 
-Statisch hostbar (z. B. GitHub Pages), `.wasm` muss als `application/wasm` ausgeliefert werden. Beim ersten Laden
+Statisch hostbar (z. B. GitHub Pages), `.wasm` muss als `application/wasm` ausgeliefert werden. Keine Datei darf mit
+`_` beginnen, weil Jekyll auf GitHub Pages sie sonst weglässt. Beim ersten Laden
 kommen ca. 7,5 MB. Braucht WebAssembly GC (Chrome/Edge ≥ 119, Firefox ≥ 120, Safari ≥ 18.2).
 
 Bedienung: `→`/F7 Schritt, `←` zurück, F8 Über (Methodenaufrufe überspringen), Umschalt+F8 Heraus,
@@ -23,7 +24,7 @@ Strg+Enter = (neu) starten.
 Das Programm wird **einmal komplett ausgeführt und dabei aufgezeichnet** (wie Python Tutor). Vor- und
 Zurückgehen blättert nur in der Aufzeichnung, deshalb geht auch „Schritt zurück“.
 
-1. `compile-worker.js`: javac übersetzt das Programm zusammen mit `runtime/__Tracer.java`, und zwar mit `-g`.
+1. `compile-worker.js`: javac übersetzt das Programm zusammen mit `runtime/Tracer.java` (für javac als `__Tracer.java`), und zwar mit `-g`.
    Dadurch enthält der Bytecode die `LocalVariableTable` mit Namen und Gültigkeitsbereichen der Variablen.
 2. `instrument.js` + `classfile.js` schreiben den Bytecode um (reines JavaScript, ohne Abhängigkeiten):
    - vor jedem Eintrag der `LineNumberTable`: alle dort gültigen Variablen an `__Tracer.v(id, wert)`, dann
