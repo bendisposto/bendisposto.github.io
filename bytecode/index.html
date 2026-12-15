@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java-Bytecode Schritt für Schritt</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <h1>Java-Bytecode Schritt für Schritt</h1>
+    <label class="examples">Beispiel:
+      <select id="examples"><option value="">– auswählen –</option></select>
+    </label>
+    <span class="poc">Proof of Concept: nur ein kleiner Teil der Java-Bibliothek</span>
+    <span id="status" class="status">Compiler wird geladen …</span>
+  </header>
+
+  <div class="toolbar">
+    <button id="start" class="primary" disabled title="Übersetzen und starten (Strg+Enter)">Debuggen</button>
+    <button id="edit" hidden title="Zurück zum Bearbeiten (Esc)">Bearbeiten</button>
+    <span id="controls" class="controls" hidden>
+      <button id="first" title="Zum Anfang (Pos1)">Anfang</button>
+      <button id="back" title="Einen Befehl zurück (←)">← Zurück</button>
+      <button id="instr" class="main" title="Nächsten Bytecode-Befehl ausführen (→)">Befehl →</button>
+      <button id="line" title="Bis zur nächsten Quelltextzeile, auch in Methoden hinein (↓)">Zeile ↓</button>
+      <button id="over" title="Bis zur nächsten Zeile, Methodenaufrufe überspringen (F8)">Zeile über</button>
+      <button id="out" title="Bis die aktuelle Methode zurückkehrt (Umschalt+F8)">Heraus</button>
+      <button id="cont" title="Bis zum nächsten Haltepunkt (F9)">Weiter</button>
+      <button id="last" title="Zum Ende (Ende)">Ende</button>
+    </span>
+    <span id="timeline" class="timeline" hidden>
+      <input id="slider" type="range" min="0" max="0" value="0" aria-label="Schritt">
+      <span id="stepinfo"></span>
+    </span>
+  </div>
+
+  <main>
+    <section class="col">
+      <h2>Quelltext</h2>
+      <div id="editor" class="code-area">
+        <div id="gutter" class="gutter" aria-hidden="true"></div>
+        <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Java-Quelltext"></textarea>
+      </div>
+      <div id="codeview" class="code-area codeview" hidden></div>
+      <h2>Ausgabe</h2>
+      <pre id="console" class="console"></pre>
+    </section>
+
+    <section class="col">
+      <h2 id="bc-title">Bytecode</h2>
+      <div id="explain" class="explain">Programm eingeben und <b>Debuggen</b> drücken. Dann wird es von javac übersetzt
+        und hier Befehl für Befehl ausgeführt.</div>
+      <div id="bytecode" class="bytecode"></div>
+    </section>
+
+    <section class="col" id="state-col">
+      <h2>Aufrufstapel <small>(Klick zeigt den Bytecode der Methode)</small></h2>
+      <div id="frames"></div>
+      <div class="frame-detail">
+        <div>
+          <h2>Operandenstapel</h2>
+          <div id="stack" class="opstack"></div>
+        </div>
+        <div class="grow">
+          <h2>Lokale Variablen</h2>
+          <div id="locals"></div>
+        </div>
+      </div>
+      <div id="statics-wrap"><h2>Statische Felder</h2><div id="statics"></div></div>
+      <div id="heap-wrap"><h2>Heap</h2><div id="heap" class="heap"></div></div>
+    </section>
+  </main>
+
+  <footer>
+    Gelb = durch den letzten Schritt geändert. Markiert ist immer der <b>nächste</b> Befehl.
+    Klick auf eine Zeilennummer oder Befehlsadresse setzt einen Haltepunkt.
+    javac läuft als WebAssembly im Browser, den Bytecode führt eine kleine JVM in JavaScript aus.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
