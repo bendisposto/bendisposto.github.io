@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generics-Fabrik</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fabrik.css">
+</head>
+<body>
+  <header>
+    <h1>Generics-Fabrik</h1>
+    <div id="coachbar" role="status" hidden></div>
+    <div id="notice" role="status"></div>
+    <nav id="levels" aria-label="Level"></nav>
+  </header>
+  <main>
+    <section class="brief">
+      <h2 id="title">Lädt …</h2>
+      <p id="intro"></p>
+      <div class="help">
+        <button type="button" id="replay" hidden>Einführung ansehen</button>
+        <details id="hint"><summary>Tipp</summary><ol id="hints"></ol><button type="button" id="more">Noch ein Tipp</button></details>
+      </div>
+    </section>
+
+    <aside aria-label="Werkzeugkasten">
+      <h3>Typ-Kacheln <small>Typargumente, in runde Buchsen</small></h3>
+      <div id="types" class="tray"></div>
+      <div class="parts">
+      <h3>Maschinen <small>Methoden, aufs Band</small></h3>
+      <div id="methods" class="tray"></div>
+      <div id="functions-box">
+        <h3>Funktionsmodule <small>Argumente, in Steckplätze</small></h3>
+        <div id="functions" class="tray"></div>
+      </div>
+      </div>
+    </aside>
+
+    <section class="floor" aria-label="Fabrikhalle">
+      <div id="line"></div>
+      <div class="actions">
+        <button type="button" id="start">Band starten</button>
+        <button type="button" id="undo" title="Strg/⌘ + Z">Rückgängig</button>
+        <button type="button" id="reset">Leeren</button>
+      </div>
+      <div id="feedback" role="status"></div>
+      <details class="java"><summary>Als Java-Programm</summary><pre id="java"></pre></details>
+    </section>
+  </main>
+  <footer>Vereinfacht: ohne <code>? super T</code> und <code>? extends R</code>. Vergleichbar (<code>Comparable</code>) sind hier nur <code>String</code> und <code>Integer</code>.</footer>
+  <script type="module" src="fabrik.js"></script>
+</body>
+</html>
